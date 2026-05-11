@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240" fill="none">
+  <rect width="640" height="240" rx="20" fill="#ECFAF3"/>
+  <text x="28" y="44" fill="#1A7C54" font-family="Arial" font-size="22" font-weight="700">Bamboo Airways - Sơ đồ ghế mẫu</text>
+  <rect x="24" y="64" width="592" height="152" rx="14" fill="#FFFFFF" stroke="#BDE8D0"/>
+  <g fill="#2FA777">
+    <rect x="50" y="86" width="22" height="18" rx="4"/>
+    <rect x="78" y="86" width="22" height="18" rx="4"/>
+    <rect x="106" y="86" width="22" height="18" rx="4"/>
+    <rect x="144" y="86" width="22" height="18" rx="4"/>
+    <rect x="172" y="86" width="22" height="18" rx="4"/>
+    <rect x="200" y="86" width="22" height="18" rx="4"/>
+    <rect x="238" y="86" width="22" height="18" rx="4"/>
+    <rect x="266" y="86" width="22" height="18" rx="4"/>
+    <rect x="294" y="86" width="22" height="18" rx="4"/>
+    <rect x="332" y="86" width="22" height="18" rx="4"/>
+    <rect x="360" y="86" width="22" height="18" rx="4"/>
+    <rect x="388" y="86" width="22" height="18" rx="4"/>
+    <rect x="426" y="86" width="22" height="18" rx="4"/>
+    <rect x="454" y="86" width="22" height="18" rx="4"/>
+    <rect x="482" y="86" width="22" height="18" rx="4"/>
+    <rect x="520" y="86" width="22" height="18" rx="4"/>
+    <rect x="548" y="86" width="22" height="18" rx="4"/>
+  </g>
+  <g fill="#98D7B7">
+    <rect x="50" y="124" width="22" height="18" rx="4"/>
+    <rect x="78" y="124" width="22" height="18" rx="4"/>
+    <rect x="106" y="124" width="22" height="18" rx="4"/>
+    <rect x="144" y="124" width="22" height="18" rx="4"/>
+    <rect x="172" y="124" width="22" height="18" rx="4"/>
+    <rect x="200" y="124" width="22" height="18" rx="4"/>
+    <rect x="238" y="124" width="22" height="18" rx="4"/>
+    <rect x="266" y="124" width="22" height="18" rx="4"/>
+    <rect x="294" y="124" width="22" height="18" rx="4"/>
+    <rect x="332" y="124" width="22" height="18" rx="4"/>
+    <rect x="360" y="124" width="22" height="18" rx="4"/>
+    <rect x="388" y="124" width="22" height="18" rx="4"/>
+    <rect x="426" y="124" width="22" height="18" rx="4"/>
+    <rect x="454" y="124" width="22" height="18" rx="4"/>
+    <rect x="482" y="124" width="22" height="18" rx="4"/>
+    <rect x="520" y="124" width="22" height="18" rx="4"/>
+    <rect x="548" y="124" width="22" height="18" rx="4"/>
+  </g>
+  <text x="30" y="216" fill="#4D7A65" font-family="Arial" font-size="14">Ghế thoải mái, chính sách hành lý linh hoạt và ưu tiên đổi vé.</text>
+</svg>

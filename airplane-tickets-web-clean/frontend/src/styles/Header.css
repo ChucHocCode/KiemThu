@@ -1,0 +1,246 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: linear-gradient(180deg, #2f71c4 0%, #2a66b8 100%);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(21, 54, 101, 0.18);
+  font-family: "Times New Roman", Times, serif;
+}
+
+.header-top,
+.header-nav-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.header-top {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.brand-mark svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.brand-text p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #e8f1ff;
+  opacity: 1;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.locale-chip {
+  border: 1px solid rgba(230, 240, 255, 0.8);
+  border-radius: 4px;
+  background: transparent;
+  color: #f2f8ff;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 14px;
+  background: #ce232a;
+  border-radius: 2px;
+  font-size: 10px;
+}
+
+.user-menu {
+  position: relative;
+}
+
+.icon-user {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 240, 255, 0.8);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 0;
+}
+
+.user-avatar-text {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.user-label {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  color: #eef5ff;
+}
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 190px;
+  background: #fff;
+  color: #0f172a;
+  border: 1px solid #d5deea;
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(15, 35, 74, 0.2);
+  overflow: hidden;
+}
+
+.dropdown-menu button {
+  width: 100%;
+  border: 0;
+  background: #fff;
+  color: #111827;
+  text-align: left;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.dropdown-menu button:hover {
+  background: #edf4ff;
+}
+
+.header-nav-wrap {
+  border-top: 1px solid rgba(237, 245, 255, 0.2);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+.nav-link {
+  flex: 1 1 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #ffffff;
+  white-space: nowrap;
+  text-align: center;
+  padding: 16px 22px 14px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+@media (max-width: 1200px) {
+  .nav-link {
+    padding: 14px 18px 12px;
+    font-size: 16px;
+  }
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.nav-link.active {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+  font-weight: 700;
+}
+
+.nav-link.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nav-link.disabled:hover {
+  background: transparent;
+}
+
+@media (max-width: 900px) {
+  .brand-text h1 {
+    font-size: 26px;
+  }
+
+  .header-nav {
+    gap: 2px;
+    overflow-x: auto;
+  }
+
+  .nav-link {
+    flex: 0 0 auto;
+    padding: 12px 14px 10px;
+    font-size: 15px;
+  }
+
+  .brand-text p {
+    display: none;
+  }
+
+  .user-label {
+    display: none;
+  }
+
+  .icon-user {
+    padding-right: 0;
+  }
+}

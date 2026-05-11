@@ -1,0 +1,48 @@
+:root {
+  --sky-blue: #2a66b8;
+  --sky-blue-strong: #1f4f95;
+  --sky-blue-soft: #eaf2ff;
+  --line: #d9e4f2;
+  --text: #213047;
+  --muted: #607089;
+  --page-bg: #f3f7fc;
+  --card-bg: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Times New Roman", Times, serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #f7faff 0%, var(--page-bg) 42%, #eef4fb 100%);
+}
+
+.app {
+  min-height: 100vh;
+  background: var(--page-bg);
+}
+
+.main-content {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 16px 16px 24px;
+}
+
+.page-title-primary {
+  margin: 0 0 16px;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--sky-blue);
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .page-title-primary {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+}

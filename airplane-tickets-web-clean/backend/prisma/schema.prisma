@@ -1,0 +1,124 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(cuid())
+  name      String    @default("Unknown")
+  email     String    @unique
+  phone     String?
+  password  String    @default("")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now()) @updatedAt
+  bookings  Booking[]
+  payments  Payment[]
+}
+
+model Flight {
+  id             String    @id @default(cuid())
+  flightNumber   String    @unique
+  airline        String
+  departureCity  String
+  arrivalCity    String
+  departureTime  DateTime
+  arrivalTime    DateTime
+  duration       Int
+  basePrice      Int
+  availableSeats Int       @default(180)
+  totalSeats     Int       @default(180)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @default(now()) @updatedAt
+  bookings       Booking[]
+  seats          Seat[]
+}
+
+model Seat {
+  id         String   @id @default(cuid())
+  flightId   String
+  seatNumber String
+  status     String   @default("AVAILABLE")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+  flight     Flight   @relation(fields: [flightId], references: [id], onDelete: Cascade)
+
+  @@unique([flightId, seatNumber])
+  @@index([flightId])
+}
+
+model Booking {
+  id                String    @id @default(cuid())
+  flightId          String
+  userId            String
+  passengerName     String
+  passengerEmail    String
+  passengerPhone    String
+  passengerDOB      DateTime?
+  passengerPassport String?
+  seatNumber        String
+  price             Int
+  status            String    @default("PENDING")
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @default(now()) @updatedAt
+  flight            Flight    @relation(fields: [flightId], references: [id])
+  user              User      @relation(fields: [userId], references: [id])
+  payments          Payment[]
+
+  @@index([userId])
+  @@index([flightId])
+}
+
+model Payment {
+  id            String   @id @default(cuid())
+  bookingId     String
+  userId        String
+  amount        Int
+  method        String
+  status        String   @default("PENDING")
+  transactionId String?
+  description   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now()) @updatedAt
+  booking       Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  user          User     @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([userId])
+  @@index([bookingId])
+}
+
+model Ticket {
+  code          String        @id @unique
+  passenger     String        @default("")
+  email         String?
+  phone         String?
+  dob           DateTime?
+  passport      String?
+  price         Int           @default(0)
+  flightDate    DateTime      @default(now())
+  flightTime    String        @default("00:00")
+  departureCity String        @default("")
+  arrivalCity   String        @default("")
+  status        String        @default("ACTIVE")
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @default(now()) @updatedAt
+  transactions  Transaction[]
+}
+
+model Transaction {
+  id          Int      @id @default(autoincrement())
+  ticketCode  String   @default("")
+  type        String   @default("PAYMENT")
+  amount      Int      @default(0)
+  fee         Int      @default(0)
+  status      String   @default("PENDING")
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+  ticket      Ticket   @relation(fields: [ticketCode], references: [code], onDelete: Cascade)
+
+  @@index([ticketCode])
+}
